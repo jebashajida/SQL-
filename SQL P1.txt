@@ -1,0 +1,84 @@
+CREATE TABLE employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    department VARCHAR(50),
+    salary INT
+);
+INSERT INTO employee (emp_id, emp_name, department, salary)
+VALUES
+(1, 'Rahim', 'HR', 30000),
+(2, 'Karim', 'IT', 45000),
+(3, 'Sadia', 'Finance', 40000),
+(4, 'Nusrat', 'IT', 45000);
+SELECT * FROM employee;
+
+-- 1.Find duplicate records in a table 
+SELECT 1, 2, COUNT(*)
+FROM employee
+GROUP BY 1, 2
+HAVING COUNT(*) >1;
+
+-- Highest salary
+SELECT MAX(salary) AS HighestSalary
+FROM employee;
+
+-- Retrieve the second highest salary from the employee table
+SELECT MAX(salary) AS
+SecondHighestSalary
+FROM employee
+WHERE salary < (SELECT MAX(salary)
+FROM employee); 
+
+-- Find employees without department( left join usage)
+SELECT e.*
+FROM Employee e
+LEFT JOIN Department d
+ON e.department_id =
+d.department_id
+WHERE d.department_id IS NULL;
+
+-- Calculate the totol revenue per product
+SELECT product_id,
+SUM(quantity * price) AS
+total_revenue
+FROM Sales
+GROUP BY product-id;
+
+-- Get the 3 top highest-paid employees.
+SELECT TOP 3 *
+FROM Employee
+ORDER BY salary DESC;
+
+-- Customers who made purchases but never 
+SELECT DISTINCT c.customer_id
+FROM Customers c
+JOIN Orders o ON c.customer_id =
+o.customer_id 
+WHERE c.customer_id NOT IN ( 
+  SELECT customer_id FROM Returns );
+  
+  -- Show the count of orders per customer.
+  SELECT  customer_id,
+  COUNT(*) AS order_count 
+  FROM Orders 
+  GROUP BY customer_id;
+  
+-- Retrieve all employee who joined in 2023
+SELECT *
+FROM Employee
+WHERE YEAR(hire_date) = 2023;
+
+-- Calculate the average order value per customer
+SELECT customer_id,
+AVG(total_amount) AS
+avg_order_value FROM 
+Orders GROUP BY 
+customer_id;
+
+-- Get the latest order placed by each customer.
+SELECT customer_id,
+MAX(order_data) AS
+latest_order_date 
+FROM Orders
+GROUP BY customer_id; 
+
